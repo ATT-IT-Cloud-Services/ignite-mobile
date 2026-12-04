@@ -161,6 +161,69 @@ export class UserResource extends ResourceClient {
   }
 
   /**
+   * @generated GET /user/data-export
+   */
+  dataExport(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/user/data-export`, query);
+  }
+
+  /**
+   * @generated POST /user/data-export
+   */
+  postDataExport(body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/user/data-export`, body);
+  }
+
+  /**
+   * @generated DELETE /user/data-export/[id]
+   */
+  deleteDataExport(id: string, query?: QueryParams, body?: Record<string, unknown>) {
+    return this.del<Record<string, unknown>>(`/user/data-export/${encodeURIComponent(id)}`, query, body);
+  }
+
+  /**
+   * @generated GET /user/data-export/[id]
+   */
+  getDataExport(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/user/data-export/${encodeURIComponent(id)}`, query);
+  }
+
+  /**
+   * @generated GET /user/data-switch
+   */
+  dataSwitch(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/user/data-switch`, query);
+  }
+
+  /**
+   * @generated POST /user/data-switch
+   */
+  postDataSwitch(body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/user/data-switch`, body);
+  }
+
+  /**
+   * @generated GET /user/data-switch/[id]
+   */
+  getDataSwitch(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/user/data-switch/${encodeURIComponent(id)}`, query);
+  }
+
+  /**
+   * @generated PATCH /user/data-switch/[id]
+   */
+  updateDataSwitch(id: string, body?: Record<string, unknown>) {
+    return this.patch<Record<string, unknown>>(`/user/data-switch/${encodeURIComponent(id)}`, body);
+  }
+
+  /**
+   * @generated GET /user/data-switch/[id]/receipt
+   */
+  dataSwitchReceipt(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/user/data-switch/${encodeURIComponent(id)}/receipt`, query);
+  }
+
+  /**
    * @generated POST /user/date-of-birth
    */
   dateOfBirth(body?: Record<string, unknown>) {

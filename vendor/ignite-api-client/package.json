@@ -1,6 +1,6 @@
 {
   "name": "@ignite/api-client",
-  "version": "3.0.3",
+  "version": "3.0.5",
   "description": "Official ignite API client",
   "license": "SEE LICENSE IN LICENSE.md",
   "type": "module",
@@ -42,6 +42,6 @@
     "node": ">=18"
   },
   "devDependencies": {
-    "typescript": "^5.9.3"
+    "typescript": "7.0.2"
   }
 }

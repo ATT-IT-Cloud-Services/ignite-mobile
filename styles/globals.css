@@ -88,8 +88,8 @@
 
   /* Text */
   --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a8a8b3;
 
   /* Borders */
   --border: rgba(63, 63, 70, 0.5);
@@ -151,8 +151,8 @@
   --surface-strong: rgba(15, 23, 42, 0.1);
 
   --text-primary: #0f172a;
-  --text-secondary: #374252;
-  --text-muted: #5c6168;
+  --text-secondary: #1e293b;
+  --text-muted: #3f4a5c;
 
   --border: rgba(148, 163, 184, 0.3);
   --border-hover: rgba(71, 85, 105, 0.3);

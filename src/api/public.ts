@@ -1,5 +1,5 @@
 import { ResourceClient } from "./resource-client";
-import type { IgniteClient } from "@ignite/api-client";
+import type { HolidayCalendarQuery, IgniteClient, QueryParams } from "@ignite/api-client";
 
 export class PublicResource extends ResourceClient {
   constructor(client: IgniteClient) {
@@ -28,12 +28,21 @@ export class PublicResource extends ResourceClient {
     }>;
   }
 
-  /** POST /public/cancellation — öffentlicher Kündigungsbutton (ohne Login) */
+  /** POST /public/cancellation — Kündigung oder Widerruf ohne Login */
   cancellation(body: Record<string, unknown>) {
     return this.client.publicApi.cancellation(body) as unknown as Promise<{
       success: boolean;
-      status: "notFound" | "notPossible" | "alreadyCancelled" | "confirmed";
+      status: "notFound" | "notPossible" | "alreadyCancelled" | "confirmed" | "rejected";
+      reason?: "businessDisabled" | "disabled" | "expired" | "contract" | "alreadyCanceled" | "notPossible";
     }>;
+  }
+
+  supportHours(query?: QueryParams) {
+    return this.client.publicApi.supportHours(query);
+  }
+
+  holidayCalendar(query?: HolidayCalendarQuery) {
+    return this.client.publicApi.holidayCalendar(query);
   }
 
   supportStats() {

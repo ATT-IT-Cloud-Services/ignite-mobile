@@ -20,17 +20,20 @@ import {
   ByoipResource,
   FloatingIpsResource,
   AddressesResource,
+  AnalyticsResource,
   BlogPostsResource,
   ByoasResource,
   CaseReportsResource,
   CouponsResource,
   DocumentsResource,
   EventsResource,
+  ExtResource,
   HealthResource,
   IntegrationsResource,
   McpResource,
   NewsletterResource,
   OpenApiResource,
+  OperationsResource,
   OrdersResource,
   PermissionsResource,
   PingResource,
@@ -39,6 +42,7 @@ import {
   PreordersResource,
   PublicApiResource,
   PublicSettingsResource,
+  SepaResource,
   StorageResource,
   TeamResource,
   ThemeAssetsResource,
@@ -80,17 +84,20 @@ export class IgniteClient extends BaseClient {
   public readonly byoip: ByoipResource;
   public readonly floatingIps: FloatingIpsResource;
   public readonly addresses: AddressesResource;
+  public readonly analytics: AnalyticsResource;
   public readonly blogPosts: BlogPostsResource;
   public readonly byoas: ByoasResource;
   public readonly caseReports: CaseReportsResource;
   public readonly coupons: CouponsResource;
   public readonly documents: DocumentsResource;
   public readonly events: EventsResource;
+  public readonly ext: ExtResource;
   public readonly health: HealthResource;
   public readonly integrations: IntegrationsResource;
   public readonly mcp: McpResource;
   public readonly newsletter: NewsletterResource;
   public readonly openApi: OpenApiResource;
+  public readonly operations: OperationsResource;
   public readonly orders: OrdersResource;
   public readonly permissions: PermissionsResource;
   public readonly ping: PingResource;
@@ -99,6 +106,7 @@ export class IgniteClient extends BaseClient {
   public readonly preorders: PreordersResource;
   public readonly publicApi: PublicApiResource;
   public readonly publicSettings: PublicSettingsResource;
+  public readonly sepa: SepaResource;
   public readonly storage: StorageResource;
   public readonly team: TeamResource;
   public readonly themeAssets: ThemeAssetsResource;
@@ -126,17 +134,20 @@ export class IgniteClient extends BaseClient {
     this.byoip = new ByoipResource(this);
     this.floatingIps = new FloatingIpsResource(this);
     this.addresses = new AddressesResource(this);
+    this.analytics = new AnalyticsResource(this);
     this.blogPosts = new BlogPostsResource(this);
     this.byoas = new ByoasResource(this);
     this.caseReports = new CaseReportsResource(this);
     this.coupons = new CouponsResource(this);
     this.documents = new DocumentsResource(this);
     this.events = new EventsResource(this);
+    this.ext = new ExtResource(this);
     this.health = new HealthResource(this);
     this.integrations = new IntegrationsResource(this);
     this.mcp = new McpResource(this);
     this.newsletter = new NewsletterResource(this);
     this.openApi = new OpenApiResource(this);
+    this.operations = new OperationsResource(this);
     this.orders = new OrdersResource(this);
     this.permissions = new PermissionsResource(this);
     this.ping = new PingResource(this);
@@ -145,6 +156,7 @@ export class IgniteClient extends BaseClient {
     this.preorders = new PreordersResource(this);
     this.publicApi = new PublicApiResource(this);
     this.publicSettings = new PublicSettingsResource(this);
+    this.sepa = new SepaResource(this);
     this.storage = new StorageResource(this);
     this.team = new TeamResource(this);
     this.themeAssets = new ThemeAssetsResource(this);

@@ -1066,9 +1066,16 @@ export class ServicesResource extends ResourceClient {
   }
 
   /**
+   * @generated GET /services/[id]/subscription/withdraw
+   */
+  subscriptionWithdraw(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/services/${encodeURIComponent(id)}/subscription/withdraw`, query);
+  }
+
+  /**
    * @generated POST /services/[id]/subscription/withdraw
    */
-  subscriptionWithdraw(id: string, body?: Record<string, unknown>) {
+  postSubscriptionWithdraw(id: string, body?: Record<string, unknown>) {
     return this.post<Record<string, unknown>>(`/services/${encodeURIComponent(id)}/subscription/withdraw`, body);
   }
 

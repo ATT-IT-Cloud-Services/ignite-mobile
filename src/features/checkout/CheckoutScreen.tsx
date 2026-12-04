@@ -787,14 +787,14 @@ function DiscountSidebar({
         )}
         {c.couponError ? <p className="mt-1.5 text-xs text-red-500">{c.couponError}</p> : null}
         <p className="mt-1.5 text-xs text-(--text-muted)">{t("couponOnePerOrderHint")}</p>
-        <p className="mt-1 text-xs text-(--text-muted)/90">{t("discountsFirstMonthOnly")}</p>
+        <p className="mt-1 text-xs text-(--text-muted)">{t("discountsFirstMonthOnly")}</p>
       </div>
 
       <div>
         <label className="mb-0.5 block text-xs font-medium text-(--text-muted)">
           {t("checkoutCreatorCode")}
         </label>
-        <p className="mb-2 min-h-5 text-xs leading-snug text-(--text-muted)/80">
+        <p className="mb-2 min-h-5 text-xs leading-snug text-(--text-muted)">
           {t("creatorCodeDesc")}
         </p>
         {c.affiliateInfo ? (

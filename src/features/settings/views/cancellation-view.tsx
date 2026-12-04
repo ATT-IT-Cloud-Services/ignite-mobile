@@ -6,16 +6,18 @@ import { useI18n } from "../../../i18n";
 import { Input } from "../../../components/ui/input";
 import { Button } from "../../../components/ui/button";
 
-type Status = "notFound" | "notPossible" | "alreadyCancelled" | "confirmed";
+type Status = "notFound" | "notPossible" | "alreadyCancelled" | "confirmed" | "rejected";
+type Intent = "cancel" | "withdraw";
 
 /** Public cancellation ("Kündigungsbutton") reachable from settings. */
 export function CancellationSettingsView({ onBack }: { onBack: () => void }) {
   const { t } = useI18n();
   const [form, setForm] = useState({
-    name: "", email: "", contractNumber: "", subscriptionId: "", serviceName: "", customerNumber: "",
+    name: "", email: "", companyName: "", contractNumber: "", subscriptionId: "", serviceName: "", customerNumber: "",
     billingZip: "", billingCity: "", addressZip: "", addressStreet: "", fullName: "", dateOfBirth: "",
     identVerified: "" as "" | "true" | "false", accountType: "" as "" | "PRIVATE" | "BUSINESS",
   });
+  const [intent, setIntent] = useState<Intent>("cancel");
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<Status | null>(null);
 
@@ -25,7 +27,7 @@ export function CancellationSettingsView({ onBack }: { onBack: () => void }) {
     setSubmitting(true);
     setStatus(null);
     try {
-      const body: Record<string, unknown> = { ...form };
+      const body: Record<string, unknown> = { ...form, intent };
       if (form.identVerified) body.identVerified = form.identVerified === "true";
       Object.keys(body).forEach((k) => body[k] === "" && delete body[k]);
       const res = await api.publicApi.cancellation(body);
@@ -48,11 +50,31 @@ export function CancellationSettingsView({ onBack }: { onBack: () => void }) {
 
       <p className="text-sm text-(--text-muted)">{t("cancellationHint")}</p>
 
+      <div className="grid grid-cols-2 gap-2">
+        <Button
+          type="button"
+          variant={intent === "cancel" ? "default" : "outline"}
+          className="min-h-11"
+          onClick={() => setIntent("cancel")}
+        >
+          {t("cancellationIntentCancel")}
+        </Button>
+        <Button
+          type="button"
+          variant={intent === "withdraw" ? "default" : "outline"}
+          className="min-h-11"
+          onClick={() => setIntent("withdraw")}
+        >
+          {t("cancellationIntentWithdraw")}
+        </Button>
+      </div>
+
       {status ? <div className="glass rounded-xl p-3 text-sm text-(--text-primary)">{t(`cancellationStatus_${status}` as never)}</div> : null}
 
       <div className="space-y-2">
         <Input placeholder="Name" value={form.name} onChange={(e) => set("name", e.target.value)} className="min-h-11" />
         <Input placeholder="E-Mail" value={form.email} onChange={(e) => set("email", e.target.value)} className="min-h-11" />
+        <Input placeholder="Firmenname" value={form.companyName} onChange={(e) => set("companyName", e.target.value)} className="min-h-11" />
         <Input placeholder={t("cancellationContractNumber")} value={form.contractNumber} onChange={(e) => set("contractNumber", e.target.value)} className="min-h-11" />
         <Input placeholder={t("cancellationSubscriptionId")} value={form.subscriptionId} onChange={(e) => set("subscriptionId", e.target.value)} className="min-h-11" />
         <Input placeholder={t("cancellationServiceName")} value={form.serviceName} onChange={(e) => set("serviceName", e.target.value)} className="min-h-11" />
@@ -76,7 +98,7 @@ export function CancellationSettingsView({ onBack }: { onBack: () => void }) {
       </div>
 
       <Button type="button" onClick={() => void submit()} disabled={submitting || !form.name || !form.email} className="btn-primary min-h-11 w-full rounded-xl">
-        {submitting ? <Loader2 className="size-4 animate-spin" /> : t("cancellationSubmit")}
+        {submitting ? <Loader2 className="size-4 animate-spin" /> : intent === "withdraw" ? t("cancellationIntentWithdraw") : t("cancellationSubmit")}
       </Button>
     </div>
   );

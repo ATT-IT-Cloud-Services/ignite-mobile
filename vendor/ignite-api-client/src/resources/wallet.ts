@@ -78,6 +78,20 @@ export class WalletResource extends ResourceClient {
 
   // <generated-openapi>
   /**
+   * @generated GET /wallet/bank-reference
+   */
+  bankReference(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/wallet/bank-reference`, query);
+  }
+
+  /**
+   * @generated POST /wallet/bank-reference
+   */
+  postBankReference(body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/wallet/bank-reference`, body);
+  }
+
+  /**
    * @generated GET /wallet/payout-request
    */
   payoutRequest(query?: QueryParams) {

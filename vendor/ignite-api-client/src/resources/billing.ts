@@ -135,6 +135,20 @@ export class BillingResource extends ResourceClient {
   }
 
   /**
+   * @generated GET /account/legal-consent
+   */
+  legalConsent(query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/account/legal-consent`, query);
+  }
+
+  /**
+   * @generated POST /account/legal-consent
+   */
+  postLegalConsent(body?: Record<string, unknown>) {
+    return this.post<Record<string, unknown>>(`/account/legal-consent`, body);
+  }
+
+  /**
    * @generated GET /account/legal-documents
    */
   legalDocuments(query?: QueryParams) {

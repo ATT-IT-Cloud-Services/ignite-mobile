@@ -35,39 +35,39 @@
   },
   "dependencies": {
     "@ignite/api-client": "file:./vendor/ignite-api-client",
-    "@capacitor/android": "^8.5.2",
-    "@capacitor/core": "^8.5.2",
-    "@capacitor/ios": "^8.5.2",
-    "@capacitor/push-notifications": "^8.1.2",
-    "@radix-ui/react-label": "^2.1.15",
-    "@radix-ui/react-select": "^2.3.7",
-    "@radix-ui/react-slot": "^1.3.3",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/push-notifications": "^8.1.3",
+    "@radix-ui/react-label": "^2.1.17",
+    "@radix-ui/react-select": "^2.4.1",
+    "@radix-ui/react-slot": "^1.5.0",
     "bun-plugin-tailwind": "^0.1.2",
     "capacitor-secure-storage-plugin": "^0.13.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "electron-updater": "^6.8.9",
-    "lucide-react": "^1.47.0",
+    "electron-updater": "^6.8.11",
+    "lucide-react": "^1.87.0",
     "novnc-next": "^1.0.0",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.5.2",
+    "@capacitor/cli": "^8.6.3",
     "@types/bun": "latest",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "concurrently": "^10.0.5",
-    "electron": "^43.7.5",
+    "concurrently": "^10.1.0",
+    "electron": "^45.6.1",
     "electron-builder": "27.0.0-alpha.6",
     "electron-builder-squirrel-windows": "27.0.0-alpha.6",
-    "sharp": "^0.35.4",
-    "tailwindcss": "^4.3.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.4.0",
-    "typescript": "^5.9.3"
+    "typescript": "7.0.2"
   },
   "build": {
     "appId": "app.elizon.ignite.mobile",
@@ -81,15 +81,21 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "msix",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "build/icon.png",
@@ -119,11 +125,15 @@
       }
     ],
     "mac": {
-      "target": ["dmg"],
+      "target": [
+        "dmg"
+      ],
       "icon": "build/icon.png"
     },
     "linux": {
-      "target": ["AppImage"],
+      "target": [
+        "AppImage"
+      ],
       "icon": "build/icon.png",
       "category": "Network"
     },
@@ -143,7 +153,10 @@
       "publisher": "CN=873B2C9D-4A16-4295-8AC1-79853C7D1957",
       "publisherDisplayName": "ZEMAGG",
       "displayName": "elizon",
-      "languages": ["de-DE", "en-US"],
+      "languages": [
+        "de-DE",
+        "en-US"
+      ],
       "capabilities": [
         "runFullTrust",
         "internetClient",

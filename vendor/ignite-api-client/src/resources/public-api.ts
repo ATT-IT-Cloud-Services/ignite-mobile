@@ -1,6 +1,54 @@
 import { ResourceClient } from "../resource-client.js";
 import type { QueryParams } from "../types.js";
 
+export type PublicHoliday = {
+  /** Calendar date (YYYY-MM-DD) in the support timezone, not a UTC timestamp. */
+  date: string;
+  name: string;
+  nameDe?: string;
+  nameEn?: string;
+};
+
+export type PublicSupportHours = {
+  timezone: string;
+  /** HH:mm-HH:mm; an empty string means closed. */
+  weekdays: string;
+  saturday: string;
+  sunday: string;
+  holidaysEnabled: boolean;
+  /** Computed ISO dates when a country is configured; manual dates otherwise. */
+  holidays: string[];
+  /** HH:mm-HH:mm; an empty string means closed on holidays. */
+  holidayHours?: string;
+  holidayCountry?: string;
+  holidayState?: string;
+  holidayRegion?: string;
+  nextHoliday?: PublicHoliday | null;
+};
+
+export type PublicSupportHoursResponse = {
+  success: true;
+  supportHours: PublicSupportHours;
+};
+
+export type HolidayCalendarQuery = {
+  country?: string;
+  state?: string;
+  region?: string;
+  lang?: string;
+  timezone?: string;
+};
+
+export type HolidayLocationOption = { code: string; name: string };
+
+export type HolidayCalendarResponse = {
+  success: true;
+  countries: HolidayLocationOption[];
+  states: HolidayLocationOption[];
+  regions: HolidayLocationOption[];
+  nextHoliday: PublicHoliday | null;
+};
+
 /** Generated from apps/backend/app/openapi.generated.json. */
 export class PublicApiResource extends ResourceClient {
   /**
@@ -85,6 +133,14 @@ export class PublicApiResource extends ResourceClient {
    */
   footerProxyStatusPulse(query?: QueryParams) {
     return this.get<Record<string, unknown>>(`/public/footer-proxy/status-pulse`, query);
+  }
+
+  /**
+   * GET /public/holiday-calendar — offline EU holiday locations and next holiday.
+   * Without a country, returns countries only and nextHoliday: null.
+   */
+  holidayCalendar(query?: HolidayCalendarQuery) {
+    return this.get<HolidayCalendarResponse>(`/public/holiday-calendar`, query);
   }
 
   /**
@@ -178,13 +234,11 @@ export class PublicApiResource extends ResourceClient {
     return this.post<Record<string, unknown>>(`/public/setup/complete`, body);
   }
 
-
-
   /**
    * @generated GET /public/support-hours
    */
   supportHours(query?: QueryParams) {
-    return this.get<Record<string, unknown>>(`/public/support-hours`, query);
+    return this.get<PublicSupportHoursResponse>(`/public/support-hours`, query);
   }
 
   /**

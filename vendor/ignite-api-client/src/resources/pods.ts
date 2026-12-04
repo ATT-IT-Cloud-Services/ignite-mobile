@@ -732,6 +732,13 @@ export class PodsResource extends ResourceClient {
   }
 
   /**
+   * @generated GET /pods/projects/[id]/proxy
+   */
+  projectsProxy(id: string, query?: QueryParams) {
+    return this.get<Record<string, unknown>>(`/pods/projects/${encodeURIComponent(id)}/proxy`, query);
+  }
+
+  /**
    * @generated GET /pods/projects/[id]/reference
    */
   projectsReference(id: string, query?: QueryParams) {
