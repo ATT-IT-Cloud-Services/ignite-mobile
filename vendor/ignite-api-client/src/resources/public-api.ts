@@ -222,6 +222,7 @@ export class PublicApiResource extends ResourceClient {
 
   /**
    * @generated POST /public/setup/assets
+   * @deprecated Appearance is theme-owned; this endpoint returns appearanceManagedByTheme (status 410).
    */
   setupAssets(body?: Record<string, unknown>) {
     return this.post<Record<string, unknown>>(`/public/setup/assets`, body);

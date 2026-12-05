@@ -2,6 +2,7 @@
 // Regenerate: bun scripts/generate-api-error-i18n.ts
 
 export const ApiErrorCodes = {
+  appearanceManagedByTheme: "appearanceManagedByTheme",
   aCompleteAddressIsRequired: "aCompleteAddressIsRequired",
   aCompleteAddressIsRequired2: "aCompleteAddressIsRequired2",
   aMaximumOf3RestartSlotsIsAllowed: "aMaximumOf3RestartSlotsIsAllowed",
