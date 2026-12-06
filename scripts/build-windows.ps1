@@ -40,11 +40,26 @@ if (-not $SkipMsix) {
     $msixScript = Join-Path $repoRoot "mobile/packaging/msix/pack-msix.ps1"
   }
   if (Test-Path $msixScript) {
-    $binary = Join-Path $repoRoot "mobile/target/release/$appName.exe"
-    if (-not (Test-Path $binary)) {
-      # Standalone repository: target sits next to the crate.
-      $binary = Join-Path $appDir "target/release/$appName.exe"
+    # Cargo writes to the workspace target (mobile/target) in the monorepo and
+    # to the crate target in the standalone repository. The Windows triple can
+    # also add a subdirectory.
+    $searchRoots = @(
+      (Join-Path $repoRoot "mobile/target"),
+      (Join-Path $appDir "target")
+    ) | Where-Object { Test-Path $_ }
+    $binary = $null
+    foreach ($root in $searchRoots) {
+      foreach ($relative in @("release/$appName.exe", "x86_64-pc-windows-msvc/release/$appName.exe")) {
+        $candidate = Join-Path $root $relative
+        if (Test-Path $candidate) { $binary = $candidate; break }
+      }
+      if ($binary) { break }
     }
+    if (-not $binary) {
+      $binary = Get-ChildItem -Path $searchRoots -Recurse -Filter "$appName.exe" -ErrorAction SilentlyContinue |
+        Select-Object -First 1 -ExpandProperty FullName
+    }
+    if (-not $binary) { throw "Could not find $appName.exe under $($searchRoots -join ', ')" }
     & $msixScript -App $appName -BinaryPath $binary -Version $Version -OutDir (Join-Path $appDir $OutDir)
   }
 }
