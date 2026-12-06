@@ -7,12 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B2E342F686194A6DDEA4FC06 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = BD174F979317BD20F10D4543 /* main.m */; };
+		57A4437D8C08480700121452 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 0A4144EA93DAC441D2779EC6 /* main.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0A4144EA93DAC441D2779EC6 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = ../../xcodegen/wrapper/main.m; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* ignite-mobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = "ignite-mobile.app"; path = "ignite-mobile.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		BD174F979317BD20F10D4543 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = ../../xcodegen/wrapper/main.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -45,7 +45,7 @@
 		504EC3061FED79650016851F /* App */ = {
 			isa = PBXGroup;
 			children = (
-				BD174F979317BD20F10D4543 /* main.m */,
+				0A4144EA93DAC441D2779EC6 /* main.m */,
 			);
 			name = App;
 			path = .;
@@ -61,14 +61,14 @@
 				504EC3001FED79650016851F,
 				504EC3011FED79650016851F,
 				504EC3021FED79650016851F,
-				6ED7410EB537D22F59EE6039 /* Build Rust app */,
+				A1E345689F00E96C1F8C04BA /* Build Rust app */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = "App-macOS";
-			productName = "App-macOS";
+			productName = "ignite-mobile";
 			productReference = 504EC3041FED79650016851F /* ignite-mobile.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -117,7 +117,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		6ED7410EB537D22F59EE6039 /* Build Rust app */ = {
+		A1E345689F00E96C1F8C04BA /* Build Rust app */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -140,7 +140,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B2E342F686194A6DDEA4FC06 /* main.m in Sources */,
+				57A4437D8C08480700121452 /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
