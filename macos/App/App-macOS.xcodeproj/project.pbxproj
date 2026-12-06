@@ -7,12 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		20F84D1EB51CC4D8517F1092 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 8D924D3F9769449725917D1D /* main.m */; };
+		B2E342F686194A6DDEA4FC06 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = BD174F979317BD20F10D4543 /* main.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		504EC3041FED79650016851F /* ignite-mobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = "ignite-mobile.app"; path = "ignite-mobile.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		8D924D3F9769449725917D1D /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = ../../xcodegen/wrapper/main.m; sourceTree = "<group>"; };
+		BD174F979317BD20F10D4543 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = ../../xcodegen/wrapper/main.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -45,7 +45,7 @@
 		504EC3061FED79650016851F /* App */ = {
 			isa = PBXGroup;
 			children = (
-				8D924D3F9769449725917D1D /* main.m */,
+				BD174F979317BD20F10D4543 /* main.m */,
 			);
 			name = App;
 			path = .;
@@ -61,7 +61,7 @@
 				504EC3001FED79650016851F,
 				504EC3011FED79650016851F,
 				504EC3021FED79650016851F,
-				5E294F099948B33B07C48C3D /* Build Rust app */,
+				6ED7410EB537D22F59EE6039 /* Build Rust app */,
 			);
 			buildRules = (
 			);
@@ -117,7 +117,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		5E294F099948B33B07C48C3D /* Build Rust app */ = {
+		6ED7410EB537D22F59EE6039 /* Build Rust app */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -140,7 +140,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				20F84D1EB51CC4D8517F1092 /* main.m in Sources */,
+				B2E342F686194A6DDEA4FC06 /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -260,6 +260,7 @@
 				CODE_SIGN_ENTITLEMENTS = ../../xcodegen/wrapper/Ignite.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6Y6CKYUVM6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Ignite;
@@ -284,6 +285,7 @@
 				CODE_SIGN_ENTITLEMENTS = ../../xcodegen/wrapper/Ignite.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6Y6CKYUVM6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Ignite;
