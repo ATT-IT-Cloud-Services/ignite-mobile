@@ -138,6 +138,8 @@ jobs:
         run: scripts/setup-android-sdk.sh
       - name: Dioxus CLI
         run: command -v dx >/dev/null || scripts/install-dioxus-cli.sh
+      - name: Clean generated Android project
+        run: rm -rf "target/dx/$(sed -n 's/^name = "\(.*\)"/\1/p' Cargo.toml | head -1)/debug/android"
       - name: Bundle APK
         run: dx bundle --android --package-types apk --out-dir dist
       - name: Verify APK
