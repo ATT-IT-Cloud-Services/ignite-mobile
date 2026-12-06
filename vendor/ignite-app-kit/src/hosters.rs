@@ -654,6 +654,52 @@ mod tests {
     }
 
     #[test]
+    fn derives_the_admin_origin_from_the_normal_host() {
+        assert_eq!(
+            derive_admin_base("https://elizon.app"),
+            "https://admin.elizon.app"
+        );
+        assert_eq!(
+            derive_admin_base("https://www.elizon.app"),
+            "https://admin.elizon.app"
+        );
+        assert_eq!(
+            derive_admin_base("https://admin.elizon.app"),
+            "https://admin.elizon.app"
+        );
+    }
+
+    #[test]
+    fn rejects_a_manifest_on_another_domain() {
+        assert!(validate_manifest_hosts(
+            "https://elizon.app",
+            "https://www.elizon.app",
+            "https://api.elizon.app",
+            Some("https://admin.elizon.app"),
+            Some("https://admin.api.elizon.app"),
+        )
+        .is_ok());
+        assert!(validate_manifest_hosts(
+            "https://elizon.app",
+            "https://evil.example",
+            "https://api.elizon.app",
+            None,
+            None,
+        )
+        .is_err());
+    }
+
+    #[test]
+    fn admin_provisional_uses_the_normal_host_and_derives_admin() {
+        let hoster = Hoster::provisional("https://elizon.app", AppKind::AdminMobile);
+        assert_eq!(hoster.web_base_url, "https://elizon.app");
+        assert_eq!(
+            hoster.admin_base_url.as_deref(),
+            Some("https://admin.elizon.app")
+        );
+    }
+
+    #[test]
     fn store_never_drops_the_last_hoster() {
         let mut store = HosterStore::default();
         store.hosters.push(Hoster::provisional(
