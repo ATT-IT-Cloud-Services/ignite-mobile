@@ -35,7 +35,7 @@ targets:
     settings:
       base:
         PRODUCT_NAME: ignite-mobile
-        PRODUCT_BUNDLE_IDENTIFIER: app.elizon.ignite.mobile
+        PRODUCT_BUNDLE_IDENTIFIER: com.ignitepanel.mobile
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Automatic
     postBuildScripts:
@@ -52,7 +52,7 @@ targets:
     settings:
       base:
         PRODUCT_NAME: ignite-mobile
-        PRODUCT_BUNDLE_IDENTIFIER: app.elizon.ignite.mobile
+        PRODUCT_BUNDLE_IDENTIFIER: com.ignitepanel.mobile
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: ../../xcodegen/wrapper/Ignite.entitlements

@@ -1,0 +1,78 @@
+# Minimal Xcode wrapper for Xcode Cloud.
+#
+# The Rust/Dioxus app is built by ci_scripts/build-in-xcode.sh and copied into
+# the wrapper target's product directory. Xcode then signs and archives the
+# bundle as usual.
+#
+# The file lives at ios/App/project.yml so `xcodegen generate` produces
+# ios/App/App.xcodeproj — the path existing Xcode Cloud workflows used for the
+# former Capacitor app. Generate once on a Mac and commit the project:
+#
+#   brew install xcodegen
+#   xcodegen generate --spec ios/App/project.yml
+#   git add ios/App/App.xcodeproj ios/App/project.yml
+#
+name: App
+options:
+  bundleIdPrefix: app.ignite
+  deploymentTarget:
+    macOS: "11.0"
+    iOS: "15.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+
+targets:
+  # Keep the iOS scheme named "App" for existing Xcode Cloud workflows.
+  App:
+    type: application
+    platform: iOS
+    sources:
+      - ../../xcodegen/wrapper/main.m
+    settings:
+      base:
+        PRODUCT_NAME: ignite-mobile
+        PRODUCT_BUNDLE_IDENTIFIER: com.ignitepanel.mobile
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+    postBuildScripts:
+      - name: Build Rust app
+        basedOnDependencyAnalysis: false
+        script: |
+          "$SRCROOT/../../ci_scripts/build-in-xcode.sh" ios
+
+  App-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - ../../xcodegen/wrapper/main.m
+    settings:
+      base:
+        PRODUCT_NAME: ignite-mobile
+        PRODUCT_BUNDLE_IDENTIFIER: com.ignitepanel.mobile
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: ../../xcodegen/wrapper/Ignite.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+    postBuildScripts:
+      - name: Build Rust app
+        basedOnDependencyAnalysis: false
+        script: |
+          "$SRCROOT/../../ci_scripts/build-in-xcode.sh" macos
+
+schemes:
+  App:
+    build:
+      targets:
+        App: all
+    archive:
+      config: Release
+  App-macOS:
+    build:
+      targets:
+        App-macOS: all
+    archive:
+      config: Release

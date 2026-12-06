@@ -2,7 +2,7 @@
 name = "ignite-mobile"
 
 [bundle]
-identifier = "app.elizon.ignite.mobile"
+identifier = "com.ignitepanel.mobile"
 publisher = "ZEMAGG"
 icon = ["assets/icon.png"]
 short_description = "Ignite Mobile — alle Hosting-Unternehmen in einer App"
