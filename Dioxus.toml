@@ -1,0 +1,23 @@
+[application]
+name = "ignite-mobile"
+
+[bundle]
+identifier = "app.elizon.ignite.mobile"
+publisher = "ZEMAGG"
+icon = ["assets/icon.png"]
+short_description = "Ignite Mobile — alle Hosting-Unternehmen in einer App"
+long_description = "Ignite Mobile bündelt beliebig viele Ignite-Hoster in einer App. Die Website des gewählten Hosters läuft in einem nativen Rahmen; Shop, Warenkorb und Checkout bleiben auf iPhone, iPad, Mac und Android ausgeblendet."
+category = "Network"
+copyright = "© 2026 ZEMAGG"
+
+[permissions]
+notifications = { description = "Push-Benachrichtigungen für Service- und Rechnungsereignisse" }
+
+[bundle.deb]
+section = "net"
+depends = ["libwebkit2gtk-4.1-0", "libgtk-3-0"]
+
+[android]
+min_sdk = 24
+target_sdk = 35
+compile_sdk = 35

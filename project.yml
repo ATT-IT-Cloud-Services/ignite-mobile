@@ -1,0 +1,81 @@
+# Minimal Xcode wrapper for Xcode Cloud.
+#
+# The Rust/Dioxus app is built by ci_scripts/build-in-xcode.sh and copied into
+# the wrapper target's product directory. Xcode then signs and archives the
+# bundle as usual.
+#
+# This file is a template: copy it into the app repository and set the three
+# placeholders per app. Generate the project once on a Mac:
+#
+#   brew install xcodegen
+#   xcodegen generate --spec xcodegen/project.yml
+#   git add Ignite.xcodeproj
+#
+# Then select Ignite.xcodeproj and the matching scheme in App Store Connect.
+name: Ignite
+options:
+  bundleIdPrefix: app.ignite
+  deploymentTarget:
+    macOS: "11.0"
+    iOS: "15.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+
+targets:
+  Ignite-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - wrapper/main.m
+    settings:
+      base:
+        # Keep PRODUCT_NAME equal to the crate/binary name (`ignite-mobile`,
+        # `ignite-admin-mobile` or `elizon-discoverer`). The hook replaces the
+        # bundle contents with the Dioxus build.
+        PRODUCT_NAME: ignite-mobile
+        # Must equal bundle.identifier in Dioxus.toml.
+        PRODUCT_BUNDLE_IDENTIFIER: app.elizon.ignite.mobile
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: wrapper/Ignite.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+    postBuildScripts:
+      - name: Build Rust app
+        basedOnDependencyAnalysis: false
+        script: |
+          "$SRCROOT/ci_scripts/build-in-xcode.sh" macos
+
+  Ignite-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - wrapper/main.m
+    settings:
+      base:
+        PRODUCT_NAME: ignite-mobile
+        PRODUCT_BUNDLE_IDENTIFIER: app.elizon.ignite.mobile
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+    postBuildScripts:
+      - name: Build Rust app
+        basedOnDependencyAnalysis: false
+        script: |
+          "$SRCROOT/ci_scripts/build-in-xcode.sh" ios
+
+schemes:
+  Ignite-macOS:
+    build:
+      targets:
+        Ignite-macOS: all
+    archive:
+      config: Release
+  Ignite-iOS:
+    build:
+      targets:
+        Ignite-iOS: all
+    archive:
+      config: Release

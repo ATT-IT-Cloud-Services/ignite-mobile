@@ -1,0 +1,16 @@
+[package]
+name = "ignite-mobile"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Ignite"]
+description = "Ignite Mobile — one app for every Ignite hosting company"
+publish = false
+
+[dependencies]
+dioxus = { version = "0.7.10", features = ["desktop", "mobile", "document", "logger"] }
+ignite-app-kit = { path = "vendor/ignite-app-kit" }
+
+[[bin]]
+name = "ignite-mobile"
+path = "src/main.rs"

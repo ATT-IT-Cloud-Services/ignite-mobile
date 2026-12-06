@@ -1,0 +1,125 @@
+# Standalone app repository build. Mirrored verbatim from
+# `mobile/packaging/repo/build.yml`; the app crate is the repository root and
+# `ignite-app-kit` lives in `vendor/ignite-app-kit`.
+#
+# Runner labels:
+#   linux   -> [self-hosted, leaseweb]
+#   windows -> windows-latest (switch to [self-hosted, leaseweb, windows] if available)
+#   android -> [self-hosted, leaseweb] + scripts/setup-android-sdk.sh
+#   Apple   -> Xcode Cloud (ci_scripts/ + xcodegen/)
+name: Build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: "1.100.0"
+  DIOXUS_VERSION: "0.7.10"
+
+jobs:
+  linux-bundles:
+    name: Linux bundles
+    runs-on: [self-hosted, leaseweb]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - name: Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: linux-${{ hashFiles('Cargo.lock') }}
+      - name: Dioxus CLI
+        run: command -v dx >/dev/null || cargo install dioxus-cli --version "$DIOXUS_VERSION" --locked
+      - name: Test
+        run: cargo test --workspace
+      - name: Bundle
+        run: |
+          dx bundle --desktop \
+            --package-types deb --package-types rpm --package-types appimage \
+            --out-dir dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-bundles
+          path: dist/**
+          if-no-files-found: error
+
+  windows-bundles:
+    name: Windows bundles
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Rust toolchain
+        shell: pwsh
+        run: |
+          rustup toolchain install $env:RUST_VERSION --profile minimal
+          rustup default $env:RUST_VERSION
+      - name: Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: windows-${{ hashFiles('Cargo.lock') }}
+      - name: Dioxus CLI
+        shell: pwsh
+        run: |
+          if (-not (Get-Command dx -ErrorAction SilentlyContinue)) {
+            cargo install dioxus-cli --version $env:DIOXUS_VERSION --locked
+          }
+      - name: Bundle MSI + NSIS + MSIX
+        shell: pwsh
+        run: pwsh scripts/build-windows.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-bundles
+          path: dist/**
+          if-no-files-found: error
+
+  android-bundles:
+    name: Android APK
+    runs-on: [self-hosted, leaseweb]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+      - name: Android SDK and NDK
+        run: scripts/setup-android-sdk.sh
+      - name: Dioxus CLI
+        run: command -v dx >/dev/null || cargo install dioxus-cli --version "$DIOXUS_VERSION" --locked
+      - name: Bundle APK
+        run: dx bundle --android --package-types apk --out-dir dist
+      - name: Verify APK
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging dist/*.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-apk
+          path: dist/**
+          if-no-files-found: error
+
