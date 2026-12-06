@@ -54,6 +54,8 @@ yes | sdkmanager --sdk_root="${SDK_ROOT}" --licenses >/dev/null || true
 # Compile/target SDK is pinned in each Dioxus.toml ([android] compile_sdk/target_sdk).
 PACKAGES=(
   "platform-tools"
+  "platforms;android-34"
+  "build-tools;34.0.0"
   "platforms;android-35"
   "build-tools;35.0.0"
   "cmake;3.22.1"
