@@ -6,7 +6,11 @@
 # the Xcode target, otherwise signing fails after the copy.
 set -euo pipefail
 
-ROOT="${CI_PRIMARY_REPOSITORY_PATH:-${SRCROOT:-$(pwd)}}"
+ROOT="${CI_PRIMARY_REPOSITORY_PATH:-}"
+if [[ -z "${ROOT}" ]]; then
+  # Mirrored app repository: ci_scripts/ sits at the repository root.
+  ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+fi
 cd "$ROOT"
 export PATH="$HOME/.cargo/bin:$PATH"
 

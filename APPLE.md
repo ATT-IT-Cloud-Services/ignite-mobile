@@ -17,8 +17,9 @@ copies this directory:
 │   ├── ci_pre_xcodebuild.sh
 │   ├── ci_post_xcodebuild.sh
 │   └── build-in-xcode.sh
+├── ios/App/
+│   └── project.yml        # or the generated App.xcodeproj
 ├── xcodegen/
-│   ├── project.yml
 │   └── wrapper/main.m
 ├── Dioxus.toml
 └── src/
@@ -28,29 +29,31 @@ copies this directory:
 
 ```bash
 brew install xcodegen
-cp -R xcodegen/. .
-# Edit project.yml:
-#   - PRODUCT_NAME (the crate/binary name, e.g. ignite-mobile)
-#   - PRODUCT_BUNDLE_IDENTIFIER (must equal bundle.identifier in Dioxus.toml)
-#   - DEVELOPMENT_TEAM
-xcodegen generate --spec project.yml
-git add Ignite.xcodeproj project.yml wrapper ci_scripts
+# The app-specific project.yml is already mirrored to ios/App/project.yml.
+# Only set DEVELOPMENT_TEAM in ios/App/project.yml.
+xcodegen generate --spec ios/App/project.yml
+git add ios/App/App.xcodeproj ios/App/project.yml
 git commit -m "build(apple): add Xcode Cloud wrapper"
+git push
 ```
 
 In App Store Connect → Xcode Cloud:
 
-1. Create a workflow for the repository.
-2. Choose `Ignite.xcodeproj` and the scheme `Ignite-macOS` or `Ignite-iOS`.
+1. Create (or keep) the workflow for the repository.
+2. Choose `ios/App/App.xcodeproj` and the scheme `App` (iOS) or
+   `App-macOS` (macOS). Existing Capacitor workflows that already point at
+   `ios/App/App.xcodeproj` with scheme `App` continue to work after the project
+   is generated and committed.
 3. Keep the default archive action; Xcode Cloud runs the `ci_scripts` hooks.
 4. Set the distribution method (App Store / TestFlight / Developer ID).
 
 ## What the mirror preserves
 
-`mirror-rust-app.sh` regenerates the app, `scripts/`, `ci_scripts/` and
-`xcodegen/`, but keeps the generated `*.xcodeproj`, the root `project.yml` and
-the root `wrapper/` directory. Commit those once from the Mac; later mirror runs
-do not delete them.
+`mirror-rust-app.sh` regenerates the app, `scripts/`, `ci_scripts/`,
+`xcodegen/` and `ios/App/project.yml`, but keeps `ios/App/App.xcodeproj`.
+Commit the generated project once from the Mac; later mirror runs do not delete
+it. The first mirror after the migration removes the old Capacitor `ios/` tree
+once, before the wrapper spec exists.
 
 ## What the hooks do
 

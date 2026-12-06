@@ -4,15 +4,15 @@
 # the wrapper target's product directory. Xcode then signs and archives the
 # bundle as usual.
 #
-# This file is a template: copy it into the app repository and set the three
-# placeholders per app. Generate the project once on a Mac:
+# The file lives at ios/App/project.yml so `xcodegen generate` produces
+# ios/App/App.xcodeproj — the path existing Xcode Cloud workflows used for the
+# former Capacitor app. Generate once on a Mac and commit the project:
 #
 #   brew install xcodegen
-#   xcodegen generate --spec xcodegen/project.yml
-#   git add Ignite.xcodeproj
+#   xcodegen generate --spec ios/App/project.yml
+#   git add ios/App/App.xcodeproj ios/App/project.yml
 #
-# Then select Ignite.xcodeproj and the matching scheme in App Store Connect.
-name: Ignite
+name: App
 options:
   bundleIdPrefix: app.ignite
   deploymentTarget:
@@ -26,56 +26,53 @@ settings:
     SWIFT_VERSION: "5.0"
 
 targets:
-  Ignite-macOS:
+  # Keep the iOS scheme named "App" for existing Xcode Cloud workflows.
+  App:
     type: application
-    platform: macOS
+    platform: iOS
     sources:
-      - wrapper/main.m
+      - ../../xcodegen/wrapper/main.m
     settings:
       base:
-        # Keep PRODUCT_NAME equal to the crate/binary name (`ignite-mobile`,
-        # `ignite-admin-mobile` or `elizon-discoverer`). The hook replaces the
-        # bundle contents with the Dioxus build.
         PRODUCT_NAME: ignite-mobile
-        # Must equal bundle.identifier in Dioxus.toml.
         PRODUCT_BUNDLE_IDENTIFIER: app.elizon.ignite.mobile
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Automatic
-        CODE_SIGN_ENTITLEMENTS: wrapper/Ignite.entitlements
+    postBuildScripts:
+      - name: Build Rust app
+        basedOnDependencyAnalysis: false
+        script: |
+          "$SRCROOT/../../ci_scripts/build-in-xcode.sh" ios
+
+  App-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - ../../xcodegen/wrapper/main.m
+    settings:
+      base:
+        PRODUCT_NAME: ignite-mobile
+        PRODUCT_BUNDLE_IDENTIFIER: app.elizon.ignite.mobile
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: ../../xcodegen/wrapper/Ignite.entitlements
         ENABLE_HARDENED_RUNTIME: YES
     postBuildScripts:
       - name: Build Rust app
         basedOnDependencyAnalysis: false
         script: |
-          "$SRCROOT/ci_scripts/build-in-xcode.sh" macos
-
-  Ignite-iOS:
-    type: application
-    platform: iOS
-    sources:
-      - wrapper/main.m
-    settings:
-      base:
-        PRODUCT_NAME: ignite-mobile
-        PRODUCT_BUNDLE_IDENTIFIER: app.elizon.ignite.mobile
-        GENERATE_INFOPLIST_FILE: YES
-        CODE_SIGN_STYLE: Automatic
-    postBuildScripts:
-      - name: Build Rust app
-        basedOnDependencyAnalysis: false
-        script: |
-          "$SRCROOT/ci_scripts/build-in-xcode.sh" ios
+          "$SRCROOT/../../ci_scripts/build-in-xcode.sh" macos
 
 schemes:
-  Ignite-macOS:
+  App:
     build:
       targets:
-        Ignite-macOS: all
+        App: all
     archive:
       config: Release
-  Ignite-iOS:
+  App-macOS:
     build:
       targets:
-        Ignite-iOS: all
+        App-macOS: all
     archive:
       config: Release
