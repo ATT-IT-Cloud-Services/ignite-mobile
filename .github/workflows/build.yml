@@ -3,7 +3,7 @@
 # `ignite-app-kit` lives in `vendor/ignite-app-kit`.
 #
 # Runner labels:
-#   linux   -> [self-hosted, leaseweb]
+#   linux   -> ubuntu-latest (WebKitGTK dev needs root)
 #   windows -> windows-latest (switch to [self-hosted, leaseweb, windows] if available)
 #   android -> [self-hosted, leaseweb] + scripts/setup-android-sdk.sh
 #   Apple   -> Xcode Cloud (ci_scripts/ + xcodegen/)
@@ -26,7 +26,7 @@ env:
 jobs:
   linux-bundles:
     name: Linux bundles
-    runs-on: [self-hosted, leaseweb]
+    runs-on: ubuntu-latest
     env:
       RUSTUP_HOME: ${{ github.workspace }}/.rustup-ci
     steps:
