@@ -9,7 +9,9 @@
 # time unless this script is what resolves it.
 set -euo pipefail
 
-SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/android-sdk}}"
+# Always use the shell-owned SDK; a preinstalled runner SDK may be
+# root-owned or half-installed and then shadows the packages we install.
+SDK_ROOT="${IGNITE_ANDROID_SDK_ROOT:-$HOME/android-sdk}"
 CMDLINE_TOOLS_BUILD="${ANDROID_CMDLINE_TOOLS_BUILD:-17093898}"
 NDK_VERSION="${ANDROID_NDK_VERSION:-27.2.12479018}"
 CMDLINE_TOOLS_BASE="https://dl.google.com/android/repository"
@@ -50,6 +52,9 @@ export PATH="${SDK_ROOT}/cmdline-tools/latest/bin:${SDK_ROOT}/platform-tools:${P
 
 echo "Accepting SDK licenses"
 yes | sdkmanager --sdk_root="${SDK_ROOT}" --licenses >/dev/null || true
+
+# A previous failed install leaves build-tools 34 in a half-written state.
+rm -rf "${SDK_ROOT}/build-tools/34.0.0"
 
 # Compile/target SDK is pinned in each Dioxus.toml ([android] compile_sdk/target_sdk).
 PACKAGES=(
