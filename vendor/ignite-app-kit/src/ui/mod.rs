@@ -118,10 +118,19 @@ pub(crate) fn start_add(mut state: Signal<ShellState>, brand: Brand) {
 }
 
 #[derive(serde::Deserialize)]
+struct ShellAccount {
+    id: String,
+    name: String,
+    email: Option<String>,
+    role: Option<String>,
+}
+
+#[derive(serde::Deserialize)]
 struct ShellEvent {
     #[serde(rename = "type")]
     kind: String,
     url: Option<String>,
+    account: Option<ShellAccount>,
 }
 
 #[component]
@@ -146,10 +155,30 @@ pub fn AppShell() -> Element {
                   if (data.type === 'ignite.openExternal' && typeof data.url === 'string') {
                     dioxus.send({ type: 'openExternal', url: data.url });
                   }
+                  if (data.type === 'ignite.account') {
+                    dioxus.send({ type: 'account', account: data.account || null });
+                  }
                 });
                 "#,
             );
             while let Ok(event) = eval.recv::<ShellEvent>().await {
+                if event.kind == "account" {
+                    match event.account {
+                        Some(account) => {
+                            state.write().store.set_active_account(hosters::Account {
+                                id: account.id,
+                                name: account.name,
+                                email: account.email,
+                                role: account.role,
+                                connected_at: hosters::now_secs(),
+                            });
+                        }
+                        None => {
+                            state.write().store.clear_active_account();
+                        }
+                    }
+                    continue;
+                }
                 if event.kind != "openExternal" {
                     continue;
                 }
@@ -193,6 +222,11 @@ pub fn AppShell() -> Element {
         .active()
         .map(|hoster| hoster.embed_base(brand).to_string())
         .unwrap_or_default();
+    let active_account = state
+        .read()
+        .store
+        .active()
+        .and_then(|hoster| hoster.account.as_ref().map(|account| account.name.clone()));
     let route = state.read().route;
     let frame_serial = state.read().frame_serial;
     let frame_loaded = state.read().frame_loaded;
@@ -241,20 +275,28 @@ pub fn AppShell() -> Element {
                     span { class: "ig-mark", "{brand.short_name.chars().next().unwrap_or('I')}" }
                     div { class: "ig-brand-text",
                         span { class: "ig-app-name", "{brand.app_name}" }
-                        span { class: "ig-subtitle", "{active_brand} · {active_host}" }
+                        span { class: "ig-subtitle",
+                            if let Some(account) = active_account {
+                                "{active_brand} · {account}"
+                            } else {
+                                "{active_brand} · {active_host}"
+                            }
+                        }
                     }
                 }
                 nav { class: "ig-actions", "aria-label": "App-Navigation",
-                    button {
-                        r#type: "button",
-                        class: if route == Route::Hosters { "ig-icon-btn is-active" } else { "ig-icon-btn" },
-                        title: "Hoster wechseln",
-                        onclick: move |_| {
-                            let next = if state.read().route == Route::Hosters { Route::Embed } else { Route::Hosters };
-                            state.write().route = next;
-                        },
-                        {icons::hosts_icon()}
-                        span { class: "ig-label", "Hoster" }
+                    if !brand.fixed_hoster {
+                        button {
+                            r#type: "button",
+                            class: if route == Route::Hosters { "ig-icon-btn is-active" } else { "ig-icon-btn" },
+                            title: "Hoster wechseln",
+                            onclick: move |_| {
+                                let next = if state.read().route == Route::Hosters { Route::Embed } else { Route::Hosters };
+                                state.write().route = next;
+                            },
+                            {icons::hosts_icon()}
+                            span { class: "ig-label", "Hoster" }
+                        }
                     }
                     button {
                         r#type: "button",

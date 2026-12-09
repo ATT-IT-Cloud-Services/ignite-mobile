@@ -45,6 +45,20 @@ impl Default for ThemeTokens {
     }
 }
 
+/// Display metadata for the account signed in on the embedded platform.
+///
+/// The shell never receives credentials or session tokens: the website owns
+/// the login and only sends the public profile fields after authentication.
+#[derive(Clone, PartialEq, Eq, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Account {
+    pub id: String,
+    pub name: String,
+    pub email: Option<String>,
+    pub role: Option<String>,
+    pub connected_at: u64,
+}
+
 #[derive(Clone, PartialEq, Eq, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Hoster {
@@ -61,6 +75,9 @@ pub struct Hoster {
     pub storefront: bool,
     pub tokens: ThemeTokens,
     pub added_at: u64,
+    /// Persisted public account profile; the session itself lives in the webview.
+    #[serde(default)]
+    pub account: Option<Account>,
 }
 
 impl Hoster {
@@ -95,6 +112,7 @@ impl Hoster {
             storefront: !kind.is_admin(),
             tokens: ThemeTokens::default(),
             added_at: now_secs(),
+            account: None,
         }
     }
 
@@ -194,6 +212,23 @@ impl HosterStore {
     /// Load, or seed with the app's default hoster on first launch.
     pub fn load_or_seed(brand: Brand) -> Self {
         let mut store = Self::load();
+
+        // A brand app is hard-wired to its one hoster: the switcher and the
+        // hoster list do not exist. Keep an existing account/session entry for
+        // that hoster, but never expose a second provider.
+        if brand.fixed_hoster {
+            let default = Hoster::provisional(brand.default_base_url, brand.kind);
+            let existing = store
+                .hosters
+                .iter()
+                .find(|hoster| hoster.matches_url(&default.web_base_url) || hoster.id == default.id)
+                .cloned();
+            store.hosters = vec![existing.unwrap_or(default)];
+            store.active = store.hosters.first().map(|hoster| hoster.id.clone());
+            store.save();
+            return store;
+        }
+
         if store.hosters.is_empty() {
             let hoster = Hoster::provisional(brand.default_base_url, brand.kind);
             store.active = Some(hoster.id.clone());
@@ -238,8 +273,12 @@ impl HosterStore {
         }) {
             let keep_active = self.active.as_deref() == Some(existing.id.as_str());
             let id = existing.id.clone();
+            let account = existing.account.clone();
             *existing = hoster;
             existing.id = id.clone();
+            if existing.account.is_none() {
+                existing.account = account;
+            }
             if keep_active {
                 self.active = Some(id);
             }
@@ -279,9 +318,41 @@ impl HosterStore {
         self.payment_policy = policy;
         self.save();
     }
+
+    /// Stores the public profile the embedded website reported for the active
+    /// hoster. Called when the user signs in or the page resolves a session.
+    pub fn set_active_account(&mut self, account: Account) -> bool {
+        let Some(active) = self.active.clone() else {
+            return false;
+        };
+        let Some(hoster) = self.hosters.iter_mut().find(|hoster| hoster.id == active) else {
+            return false;
+        };
+        if hoster.account.as_ref() == Some(&account) {
+            return false;
+        }
+        hoster.account = Some(account);
+        self.save();
+        true
+    }
+
+    pub fn clear_active_account(&mut self) -> bool {
+        let Some(active) = self.active.clone() else {
+            return false;
+        };
+        let Some(hoster) = self.hosters.iter_mut().find(|hoster| hoster.id == active) else {
+            return false;
+        };
+        if hoster.account.is_none() {
+            return false;
+        }
+        hoster.account = None;
+        self.save();
+        true
+    }
 }
 
-fn now_secs() -> u64 {
+pub(crate) fn now_secs() -> u64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_secs())
@@ -575,6 +646,7 @@ async fn build_hoster(
         storefront: manifest.capabilities.storefront,
         tokens,
         added_at: now_secs(),
+        account: None,
     })
 }
 

@@ -34,6 +34,20 @@ pub fn SettingsPanel(
         .as_ref()
         .map(|hoster| hoster.embed_base(brand).to_string())
         .unwrap_or_else(|| "—".to_string());
+    let account_name = active
+        .as_ref()
+        .and_then(|hoster| hoster.account.as_ref())
+        .map(|account| account.name.clone())
+        .unwrap_or_else(|| "Nicht angemeldet".to_string());
+    let account_email = active
+        .as_ref()
+        .and_then(|hoster| {
+            hoster
+                .account
+                .as_ref()
+                .and_then(|account| account.email.clone())
+        })
+        .unwrap_or_default();
     let push_hint = if platform.is_desktop() {
         "Benachrichtigungen aus der App und Ihrem Hoster-Konto."
     } else {
@@ -114,6 +128,10 @@ pub fn SettingsPanel(
                         div { class: "ig-kv", span { "Plattform" } span { "{platform}" } }
                         div { class: "ig-kv", span { "Hoster" } span { "{brand_name}" } }
                         div { class: "ig-kv", span { "Adresse" } span { "{host_url}" } }
+                        div { class: "ig-kv", span { "Konto" } span { "{account_name}" } }
+                        if !account_email.is_empty() {
+                            div { class: "ig-kv", span { "E-Mail" } span { "{account_email}" } }
+                        }
                         div { class: "ig-kv", span { "Theme" } span { "{theme_slug}" } }
                         div { class: "ig-kv", span { "Berechtigungen" } span { "{summary}" } }
                     }
@@ -142,12 +160,14 @@ pub fn SettingsPanel(
                                 "Im Browser"
                             }
                         }
-                        button {
-                            r#type: "button",
-                            class: "ig-btn",
-                            onclick: move |_| state.write().route = Route::Hosters,
-                            {icons::hosts_icon()}
-                            "Hoster"
+                        if !brand.fixed_hoster {
+                            button {
+                                r#type: "button",
+                                class: "ig-btn",
+                                onclick: move |_| state.write().route = Route::Hosters,
+                                {icons::hosts_icon()}
+                                "Hoster"
+                            }
                         }
                     }
 
@@ -156,7 +176,7 @@ pub fn SettingsPanel(
                         div { class: "ig-kv", span { "Version" } span { "{version}" } }
                         div { class: "ig-kv", span { "Kennung" } span { "{bundle_id}" } }
                         p { class: "ig-hint",
-                            "Diese App ist ein nativer Rahmen um die Website Ihres Hosters. Sie speichert keine Sitzung und keine Zugangsdaten; Anmeldung und Daten bleiben beim Hoster."
+                            "Diese App ist ein nativer Rahmen um die Website Ihres Hosters. Sie speichert kein Passwort und kein Sitzungs-Token; die Anmeldung bleibt in der Webview, das öffentliche Profil (Name/E-Mail) wird für die Anbieterauswahl lokal gespeichert."
                         }
                     }
                 }

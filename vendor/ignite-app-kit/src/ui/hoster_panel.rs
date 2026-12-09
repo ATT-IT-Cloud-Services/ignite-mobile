@@ -71,6 +71,13 @@ pub fn HosterPanel(state: Signal<ShellState>, brand: Brand) -> Element {
                                             span { class: "ig-url", style: "margin-left:auto", "{hoster.theme_slug}" }
                                         }
                                         span { class: "ig-url", "{hoster.embed_base(brand)}" }
+                                        span { class: "ig-url",
+                                            if let Some(account) = &hoster.account {
+                                                "Konto: {account.name}"
+                                            } else {
+                                                "Nicht angemeldet"
+                                            }
+                                        }
                                         span { class: "ig-url", "{summary}" }
                                         div { class: "ig-row",
                                             if !is_active {
